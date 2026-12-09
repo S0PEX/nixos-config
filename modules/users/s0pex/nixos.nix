@@ -1,7 +1,12 @@
 { self, ... }:
 {
   flake.nixosModules.user-s0pex = {
-    imports = [ self.nixosModules.home-manager ];
+    imports = with self.nixosModules; [
+      home-manager
+
+      # Development
+      networking-expo-dev
+    ];
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users.users.s0pex = {
