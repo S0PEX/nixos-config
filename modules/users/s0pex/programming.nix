@@ -25,7 +25,7 @@
         bruno
         devenv
         vscode
-        teleport
+        stable.teleport # not cached on unstable
         glab
         gitkraken
 
