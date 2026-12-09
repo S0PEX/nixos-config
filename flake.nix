@@ -51,7 +51,7 @@
 
             shellHook = config.pre-commit.installationScript;
 
-            packages = [ pkgs.graphify ] ++ config.pre-commit.settings.enabledPackages;
+            packages = config.pre-commit.settings.enabledPackages;
           };
         };
     };
