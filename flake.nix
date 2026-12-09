@@ -3,11 +3,13 @@
 
   inputs = {
     # NixOS official package sources
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable?shallow=1";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Stable channel for packages broken on unstable
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     # Home Manager for user-specific configurations
     home-manager = {
-      url = "github:nix-community/home-manager/master?shallow=1";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

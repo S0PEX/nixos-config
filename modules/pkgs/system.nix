@@ -5,7 +5,7 @@
       # Packages installed in system profile
       environment.systemPackages = with pkgs; [
         # Browsers
-        brave
+        stable.brave # unstable source currently missing; 26.05 has the fix
         firefox-bin
 
         # Office
