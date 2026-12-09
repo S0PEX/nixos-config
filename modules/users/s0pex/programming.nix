@@ -29,10 +29,10 @@
         glab
         gitkraken
 
-        jetbrains.idea
-        jetbrains.datagrip
-        jetbrains.phpstorm
-        jetbrains.rust-rover
+        intellij-idea
+        datagrip
+        phpstorm
+        rust-rover
 
         # Language runtimes and SDKs
         gcc
