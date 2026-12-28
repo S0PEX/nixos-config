@@ -13,7 +13,7 @@
       };
     in
     {
-      # The VPN hooks below need resolved, so pull in OpenVPN support here
+      # OpenVPN support, including the resolved service the hooks below need
       imports = [ self.nixosModules.networking-openvpn ];
 
       services.openvpn.servers = lib.mapAttrs (_: mkVpn) {
@@ -36,22 +36,6 @@
           config /home/s0pex/Documents/Medeora/TUM/sslvpn-bioarchive@sportmed-client-config(V2).ovpn
           auth-user-pass /home/s0pex/Documents/Medeora/TUM/auth.txt
         '';
-      };
-
-      programs.java.enable = true;
-
-      networking.hosts = {
-        "127.0.0.1" = [
-          "inanet"
-          "inanet-keycloak"
-          "inanet.local"
-        ];
-        "172.28.10.95" = [
-          "dina-test.uebersee-museum.de"
-        ];
-        "172.28.10.96" = [
-          "dina.uebersee-museum.de"
-        ];
       };
     };
 }

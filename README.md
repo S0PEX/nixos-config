@@ -35,6 +35,7 @@ Hosts, users and features are told apart by folder and name:
 - `modules/hosts/<host>/` — `nixosModules.host-<host>` (hardware scan, machine tweaks) plus `default.nix`, which builds `nixosConfigurations.<host>`.
 - `modules/users/<user>/` — `nixosModules.user-<user>` (account) and `homeModules.<user>` (Home Manager config). A user with a home config imports `nixosModules.home-manager` itself, so hosts without such users never load Home Manager.
 - Per-user Home Manager parts live next to the user (`users/<user>/*.nix` merge into `homeModules.<user>`); optional ones get their own name (e.g. `homeModules.s0pex-programming`) and are imported explicitly in `user-<user>`. Shared Home Manager modules such as `homeModules.theme-nordic` (`modules/themes/`) and `homeModules.shell-fish` (`modules/shell/`) are imported the same way.
+- `modules/lib/` — helper functions exposed as `flake.lib.<name>`, e.g. `wrapAppImage` for upstream AppImages.
 - Everything else — reusable NixOS feature modules (`desktop`, `services`, `bluetooth`, ...). Two bundles group the common ones: `base` (`cli`, `config`, `networking`, `kernel`; every host) and `workstation` (`base` + `desktop`, `services`, `pkgs`; graphical machines). A desktop host lists `workstation`, a headless one `base`. Opt-in extras within a domain share its prefix, e.g. `networking-openvpn`, `networking-cloudflare-google-dns`. A file may contribute to several modules, e.g. `networking/networkmanager.nix` enables NetworkManager in `networking` and its tray applet in `desktop`.
 
 ## Adding a Host

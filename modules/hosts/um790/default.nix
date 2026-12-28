@@ -14,7 +14,6 @@
       virtualisation
 
       # Networking extras
-      networking-openvpn
       networking-cloudflare-google-dns
     ];
   };

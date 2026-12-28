@@ -45,7 +45,6 @@
         rustc
       ];
 
-      home.sessionPath = [ "$HOME/${jdksPath}" ];
       home.file = lib.listToAttrs (
         map (jdk: {
           name = "${jdksPath}/${jdk.version}";
