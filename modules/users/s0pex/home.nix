@@ -26,6 +26,7 @@
         discord
         ferdium
         teams-for-linux
+        rusty-teams
 
         # Writing
         diffpdf

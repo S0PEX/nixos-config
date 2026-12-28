@@ -17,13 +17,16 @@
     {
       home.packages = with pkgs; [
         # AI Agents
+        codex
         claude-code
+        github-copilot-cli
+        agent-browser
         self.packages.${system}.orca
         self.packages.${system}.parallel-code
 
         # Development tools
         bruno
-        devenv
+        stable.devenv # unstable nix-fetchers 2.35 fails against new libgit2
         vscode
         stable.teleport # not cached on unstable
         glab
@@ -32,7 +35,6 @@
         intellij-idea
         datagrip
         phpstorm
-        rust-rover
 
         # Language runtimes and SDKs
         gcc

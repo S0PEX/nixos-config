@@ -4,10 +4,10 @@
     { pkgs, ... }:
     let
       pname = "parallel-code";
-      version = "6.0.1";
+      version = "7.2.0";
       src = pkgs.fetchurl {
         url = "https://github.com/johannesjo/parallel-code/releases/download/v${version}/Parallel-Code-${version}.AppImage";
-        hash = "sha256-Yf7L+N+O2GQAgyKhiA4G9/hPPBezQv/U3YXbOtXs5cs=";
+        hash = "sha256-QVAyV6qzjKooNwqW8EuOwh4kMrXT8CfIN5zeSedPUWU=";
       };
       contents = pkgs.appimageTools.extract { inherit pname version src; };
     in
