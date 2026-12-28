@@ -14,7 +14,7 @@
       environment.systemPackages = with pkgs; [
         # Hyprland and dependencies
         awww # Wallpaper engine
-        stable.wayle # hyprpanel sucessor; unstable 0.7.1 fails to link (-lsqlite3)
+        stable.wayle # hyprpanel successor; unstable 0.7.1 fails to link (-lsqlite3)
         hypridle
         hyprlock
 

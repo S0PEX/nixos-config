@@ -3,15 +3,23 @@
   "editor.formatOnPaste": true,
   "direnv.restart.automatic": true,
   "conventionalCommits.scopes": [
-    "lib",
-    "nixos",
+    "config",
     "desktop",
-    "pkgs",
-    "scripts",
-    "users",
-    "s0pex",
     "flake",
-    "vscode",
-    "hardware"
+    "hardware",
+    "hosts",
+    "kernel",
+    "networking",
+    "overlays",
+    "pkgs",
+    "s0pex",
+    "scripts",
+    "services",
+    "shell",
+    "themes",
+    "um790",
+    "users",
+    "virtualisation",
+    "vscode"
   ]
 }
