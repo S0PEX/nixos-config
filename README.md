@@ -74,17 +74,17 @@ Hosts, users and features are told apart by folder and name:
 
 ## Applying the Configuration
 
-1. **Apply with the provided script:**
+The dev shell provides these commands. direnv loads it when you enter the repository (run `direnv allow` once); without direnv, use `nix develop`.
 
-   ```bash
-   ./scripts/apply.sh
-   ```
+- `apply` — build and switch to the configuration
+- `clean` — remove old generations and optimise the store
+- `update` — update the flake inputs
 
-   Or manually:
+Or apply manually:
 
-   ```bash
-   sudo nixos-rebuild switch --flake .#{host}
-   ```
+```bash
+sudo nixos-rebuild switch --flake .#{host}
+```
 
 ---
 

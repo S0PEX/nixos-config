@@ -53,7 +53,17 @@
 
             shellHook = config.pre-commit.installationScript;
 
-            packages = config.pre-commit.settings.enabledPackages;
+            packages = config.pre-commit.settings.enabledPackages ++ [
+              (pkgs.writeShellScriptBin "apply" ''
+                exec ${pkgs.lib.getExe pkgs.nh} os switch "path:$(git rev-parse --show-toplevel)"
+              '')
+              (pkgs.writeShellScriptBin "clean" ''
+                exec sudo ${pkgs.lib.getExe pkgs.nh} clean all --keep-since 3d --keep 2 --optimise
+              '')
+              (pkgs.writeShellScriptBin "update" ''
+                exec nix flake update
+              '')
+            ];
           };
         };
     };
