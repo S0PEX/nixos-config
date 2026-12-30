@@ -5,12 +5,10 @@
       systemdTarget = "graphical-session.target";
     in
     {
-      # Ensure kanshi is installed system-wide
       environment.systemPackages = with pkgs; [
         kanshi
       ];
 
-      # Create a systemd user service for kanshi
       systemd.user.services.kanshi = {
         description = "Kanshi - Dynamic display configuration";
 

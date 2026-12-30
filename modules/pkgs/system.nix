@@ -2,10 +2,9 @@
   flake.nixosModules.pkgs =
     { pkgs, ... }:
     {
-      # Packages installed in system profile
       environment.systemPackages = with pkgs; [
         # Browsers
-        stable.brave # unstable source currently missing; 26.05 has the fix
+        brave
         firefox-bin
 
         # Office

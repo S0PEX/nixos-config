@@ -1,6 +1,3 @@
 ignore = [
     'hardware-configuration.nix',
 ] # Don't lint hardware-configuration.nix as it is automatically generated and doesn't follow normal conventions
-disabled = [
-    "repeated_keys", # Disabled to preserve separate key access patterns like 'programs.' and 'home.' for better readability
-]

@@ -1,12 +1,7 @@
-{ inputs, ... }:
 {
   flake.homeModules.s0pex =
     { pkgs, ... }:
-    let
-      inherit (pkgs.stdenv.hostPlatform) system;
-    in
     {
-      # Packages
       home.packages = with pkgs; [
         basicswap
         monero-gui
@@ -20,7 +15,6 @@
         # Browsers
         microsoft-edge
         mullvad-browser
-        inputs.zen-browser.packages.${system}.default
 
         # Communications
         discord

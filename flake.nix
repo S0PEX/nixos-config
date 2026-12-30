@@ -2,25 +2,18 @@
   description = "General Purpose NixOS System Configuration";
 
   inputs = {
-    # NixOS official package sources
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Stable channel for packages broken on unstable
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
-    # Home Manager for user-specific configurations
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Additional inputs
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
+    # No nixpkgs follows: keeps store paths identical to the upstream binary cache
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Utilities for flake development
     import-tree.url = "github:vic/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
     git-hooks = {

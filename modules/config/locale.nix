@@ -1,30 +1,32 @@
+let
+  defaultLocale = "en_US.UTF-8";
+  regionalLocale = "de_DE.UTF-8";
+in
 {
   flake.nixosModules.config = {
-    # Set time zone.
     time.timeZone = "Europe/Berlin";
 
-    # Select internationalisation properties.
-    i18n.defaultLocale = "en_US.UTF-8";
+    i18n = {
+      inherit defaultLocale;
 
-    i18n.extraLocaleSettings = {
-      LC_ADDRESS = "de_DE.UTF-8";
-      LC_IDENTIFICATION = "de_DE.UTF-8";
-      LC_MEASUREMENT = "de_DE.UTF-8";
-      LC_MONETARY = "de_DE.UTF-8";
-      LC_NAME = "de_DE.UTF-8";
-      LC_NUMERIC = "de_DE.UTF-8";
-      LC_PAPER = "de_DE.UTF-8";
-      LC_TELEPHONE = "de_DE.UTF-8";
-      LC_TIME = "de_DE.UTF-8";
+      extraLocaleSettings = {
+        LC_ADDRESS = regionalLocale;
+        LC_IDENTIFICATION = regionalLocale;
+        LC_MEASUREMENT = regionalLocale;
+        LC_MONETARY = regionalLocale;
+        LC_NAME = regionalLocale;
+        LC_NUMERIC = regionalLocale;
+        LC_PAPER = regionalLocale;
+        LC_TELEPHONE = regionalLocale;
+        LC_TIME = regionalLocale;
+      };
     };
 
-    # Configure keymap in X11
     services.xserver.xkb = {
       layout = "de";
       variant = "";
     };
 
-    # Configure console keymap
     console.keyMap = "de";
   };
 }

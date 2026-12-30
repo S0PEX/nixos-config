@@ -1,22 +1,23 @@
 {
   flake.nixosModules.config = {
-    # Enable the Flakes feature and the accompanying new nix command-line tool
-    nix.settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+    nix = {
+      settings = {
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
 
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
+        trusted-users = [
+          "root"
+          "@wheel"
+        ];
+      };
+
+      optimise.automatic = true;
     };
 
-    # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 
-    # Enable garbage collection for configurations that are older than three days
     programs.nh = {
       enable = true;
       clean = {
@@ -25,8 +26,5 @@
         extraArgs = "--keep-since 3d --keep 2";
       };
     };
-
-    # Enable periodic optimisation of the nix store
-    nix.optimise.automatic = true;
   };
 }

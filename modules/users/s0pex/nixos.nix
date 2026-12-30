@@ -8,7 +8,7 @@
       networking-expo-dev
     ];
 
-    # Define a user account. Don't forget to set a password with ‘passwd’.
+    # No password declared: set one with `passwd` on a fresh install
     users.users.s0pex = {
       isNormalUser = true;
       description = "Artur";
